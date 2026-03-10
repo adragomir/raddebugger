@@ -80,6 +80,8 @@ typedef ptrdiff_t GLintptr;
 # include "render/opengl/win32/render_opengl_win32.h"
 #elif OS_LINUX
 # include "render/opengl/linux/render_opengl_linux.h"
+#elif OS_MAC
+# include "render/opengl/mac/render_opengl_mac.h"
 #else
 # error OS portion of OpenGL rendering backend not defined.
 #endif
@@ -153,12 +155,14 @@ X(glVertexAttribDivisor, void, (GLuint index, GLuint divisor))\
 X(glDrawArraysInstanced, void, (GLenum mode, GLint first, GLsizei count, GLsizei instancecount))\
 X(glDebugMessageCallback, void, (void (*)(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar *message, const void *userParam), void *user_data))\
 
+#if !OS_MAC
 #define X(name, r, p) typedef r name##_FunctionType p;
 R_OGL_ProcedureXList
 #undef X
 #define X(name, r, p) global name##_FunctionType *name = 0;
 R_OGL_ProcedureXList
 #undef X
+#endif
 
 ////////////////////////////////
 //~ rjf: State Types

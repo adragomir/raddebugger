@@ -973,8 +973,6 @@ os_cond_var_release(CondVar cv)
 internal B32
 os_cond_var_wait(CondVar cv, Mutex mutex, U64 endt_us)
 {
-  if(MemoryIsZeroStruct(&cv)) { return 0; }
-  if(MemoryIsZeroStruct(&mutex)) { return 0; }
   OS_LNX_Entity *cv_entity = (OS_LNX_Entity *)cv.u64[0];
   OS_LNX_Entity *mutex_entity = (OS_LNX_Entity *)mutex.u64[0];
   struct timespec endt_timespec;

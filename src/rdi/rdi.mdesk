@@ -456,6 +456,83 @@ RDI_RegCodeX64Table:
   {cetssp          102}
 }
 
+@table(name value)
+RDI_RegCodeARM64Table:
+{
+  {x0             0}
+  {x1             1}
+  {x2             2}
+  {x3             3}
+  {x4             4}
+  {x5             5}
+  {x6             6}
+  {x7             7}
+  {x8             8}
+  {x9             9}
+  {x10            10}
+  {x11            11}
+  {x12            12}
+  {x13            13}
+  {x14            14}
+  {x15            15}
+  {x16            16}
+  {x17            17}
+  {x18            18}
+  {x19            19}
+  {x20            20}
+  {x21            21}
+  {x22            22}
+  {x23            23}
+  {x24            24}
+  {x25            25}
+  {x26            26}
+  {x27            27}
+  {x28            28}
+  {x29            29}
+  {x30            30}
+  {sp             31}
+  {pc             32}
+  {v0             33}
+  {v1             34}
+  {v2             35}
+  {v3             36}
+  {v4             37}
+  {v5             38}
+  {v6             39}
+  {v7             40}
+  {v8             41}
+  {v9             42}
+  {v10            43}
+  {v11            44}
+  {v12            45}
+  {v13            46}
+  {v14            47}
+  {v15            48}
+  {v16            49}
+  {v17            50}
+  {v18            51}
+  {v19            52}
+  {v20            53}
+  {v21            54}
+  {v22            55}
+  {v23            56}
+  {v24            57}
+  {v25            58}
+  {v26            59}
+  {v27            60}
+  {v28            61}
+  {v29            62}
+  {v30            63}
+  {v31            64}
+  {elrmode        65}
+  {ra_sign_state  66}
+  {tpidrro_el0    67}
+  {tpidr_el0      68}
+  {tpidr_el1      69}
+  {tpidr_el2      70}
+  {tpidr_el3      71}
+}
+
 @enum(RDI_U32) RDI_Arch:
 {
   @expand(RDI_ArchTable a) `$(a.name .. =>10) = $(a.value)`
@@ -478,6 +555,11 @@ RDI_RegCodeX64Table:
   @expand(RDI_RegCodeX64Table a) `$(a.name .. =>10) = $(a.value)`
 }
 
+@enum(RDI_U8) RDI_RegCodeARM64:
+{
+  @expand(RDI_RegCodeARM64Table a) `$(a.name .. =>10) = $(a.value)`
+}
+
 @xlist RDI_RegCodeX86_XList:
 {
   @expand(RDI_RegCodeX86Table a) `$(a.name), $(a.value)`
@@ -486,6 +568,11 @@ RDI_RegCodeX64Table:
 @xlist RDI_RegCodeX64_XList:
 {
   @expand(RDI_RegCodeX64Table a) `$(a.name), $(a.value)`
+}
+
+@xlist RDI_RegCodeARM64_XList:
+{
+  @expand(RDI_RegCodeARM64Table a) `$(a.name), $(a.value)`
 }
 
 ////////////////////////////////

@@ -8,6 +8,8 @@
 # include "render/opengl/win32/render_opengl_win32.c"
 #elif OS_LINUX
 # include "render/opengl/linux/render_opengl_linux.c"
+#elif OS_MAC
+# include "render/opengl/mac/render_opengl_mac.c"
 #else
 # error OS portion of OpenGL rendering backend not defined.
 #endif
@@ -112,9 +114,11 @@ r_init(CmdLine *cmdln)
   r_ogl_state->arena = arena;
   
   //- rjf: load gl procedures
+#if !OS_MAC
 #define X(name, r, p) name = (name##_FunctionType *)r_ogl_os_load_procedure(#name);
   R_OGL_ProcedureXList
 #undef X
+#endif
   
   //- rjf: build all shaders
   for EachEnumVal(R_OGL_ShaderKind, k)
@@ -194,7 +198,9 @@ r_init(CmdLine *cmdln)
   if(debug_mode)
   {
     glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+#if !OS_MAC
     glDebugMessageCallback(r_ogl_debug_message_callback, 0);
+#endif
   }
 }
 

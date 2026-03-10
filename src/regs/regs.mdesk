@@ -329,13 +329,379 @@ REGS_AliasTableX86:
 }
 
 ////////////////////////////////
+//~ adr: ARM64 Tables
+// https://valsamaras.medium.com/arm-64-assembly-series-basic-definitions-and-registers-ec8cc1334e40
+// https://learn.microsoft.com/en-us/cpp/build/arm64-windows-abi-conventions?view=msvc-170
+// https://developer.arm.com/documentation/dui0801/l/Overview-of-AArch64-state
+
+@table(name size usage)
+REGS_RegTableARM64:
+{
+  {r0                              64  Normal}
+  {r1                              64  Normal}
+  {r2                              64  Normal}
+  {r3                              64  Normal}
+  {r4                              64  Normal}
+  {r5                              64  Normal}
+  {r6                              64  Normal}
+  {r7                              64  Normal}
+  {r8                              64  Normal}
+  {r9                              64  Normal}
+  {r10                             64  Normal}
+  {r11                             64  Normal}
+  {r12                             64  Normal}
+  {r13                             64  Normal}
+  {r14                             64  Normal}
+  {r15                             64  Normal}
+  {r16                             64  Normal}
+  {r17                             64  Normal}
+  {r18                             64  Normal}
+  {r19                             64  Normal}
+  {r20                             64  Normal}
+  {r21                             64  Normal}
+  {r22                             64  Normal}
+  {r23                             64  Normal}
+  {r24                             64  Normal}
+  {r25                             64  Normal}
+  {r26                             64  Normal}
+  {r27                             64  Normal}
+  {r28                             64  Normal}
+  {r29                             64  Normal}
+  {r30                             64  Normal}
+  {sp                              64  Normal}
+  {pc                              64  Normal}
+  {cpsr                            32   Normal}
+  {v0                              128  Normal }
+  {v1                              128  Normal }
+  {v2                              128  Normal }
+  {v3                              128  Normal }
+  {v4                              128  Normal }
+  {v5                              128  Normal }
+  {v6                              128  Normal }
+  {v7                              128  Normal }
+  {v8                              128  Normal }
+  {v9                              128  Normal }
+  {v10                             128  Normal }
+  {v11                             128  Normal }
+  {v12                             128  Normal }
+  {v13                             128  Normal }
+  {v14                             128  Normal }
+  {v15                             128  Normal }
+  {v16                             128  Normal }
+  {v17                             128  Normal }
+  {v18                             128  Normal }
+  {v19                             128  Normal }
+  {v20                             128  Normal }
+  {v21                             128  Normal }
+  {v22                             128  Normal }
+  {v23                             128  Normal }
+  {v24                             128  Normal }
+  {v25                             128  Normal }
+  {v26                             128  Normal }
+  {v27                             128  Normal }
+  {v28                             128  Normal }
+  {v29                             128  Normal }
+  {v30                             128  Normal }
+  {v31                             128  Normal }
+}
+
+@table(name base off size usage)
+REGS_AliasTableARM64:
+{
+  {x0              r0     0       64   Normal}
+  {x1              r1     0       64   Normal}
+  {x2              r2     0       64   Normal}
+  {x3              r3     0       64   Normal}
+  {x4              r4     0       64   Normal}
+  {x5              r5     0       64   Normal}
+  {x6              r6     0       64   Normal}
+  {x7              r7     0       64   Normal}
+  {x8              r8     0       64   Normal}
+  {x9              r9     0       64   Normal}
+  {x10             r10    0       64   Normal}
+  {x11             r11    0       64   Normal}
+  {x12             r12    0       64   Normal}
+  {x13             r13    0       64   Normal}
+  {x14             r14    0       64   Normal}
+  {x15             r15    0       64   Normal}
+  {x16             r16    0       64   Normal}
+  {x17             r17    0       64   Normal}
+  {x18             r18    0       64   Normal}
+  {x19             r19    0       64   Normal}
+  {x20             r20    0       64   Normal}
+  {x21             r21    0       64   Normal}
+  {x22             r22    0       64   Normal}
+  {x23             r23    0       64   Normal}
+  {x24             r24    0       64   Normal}
+  {x25             r25    0       64   Normal}
+  {x26             r26    0       64   Normal}
+  {x27             r27    0       64   Normal}
+  {x28             r28    0       64   Normal}
+  {x29             r29    0       64   Normal}
+  {x30             r30    0       64   Normal}
+  {w0              r0     0       32   Normal}
+  {w1              r1     0       32   Normal}
+  {w2              r2     0       32   Normal}
+  {w3              r3     0       32   Normal}
+  {w4              r4     0       32   Normal}
+  {w5              r5     0       32   Normal}
+  {w6              r6     0       32   Normal}
+  {w7              r7     0       32   Normal}
+  {w8              r8     0       32   Normal}
+  {w9              r9     0       32   Normal}
+  {w10             r10    0       32   Normal}
+  {w11             r11    0       32   Normal}
+  {w12             r12    0       32   Normal}
+  {w13             r13    0       32   Normal}
+  {w14             r14    0       32   Normal}
+  {w15             r15    0       32   Normal}
+  {w16             r16    0       32   Normal}
+  {w17             r17    0       32   Normal}
+  {w18             r18    0       32   Normal}
+  {w19             r19    0       32   Normal}
+  {w20             r20    0       32   Normal}
+  {w21             r21    0       32   Normal}
+  {w22             r22    0       32   Normal}
+  {w23             r23    0       32   Normal}
+  {w24             r24    0       32   Normal}
+  {w25             r25    0       32   Normal}
+  {w26             r26    0       32   Normal}
+  {w27             r27    0       32   Normal}
+  {w28             r28    0       32   Normal}
+  {w29             r29    0       32   Normal}
+  {w30             r30    0       32   Normal}
+  {fp              r29    0       64   Normal}
+  {lr              r30    0       64   Normal}
+  {q0              v0     0       128  Normal}
+  {q1              v1     0       128  Normal}
+  {q2              v2     0       128  Normal}
+  {q3              v3     0       128  Normal}
+  {q4              v4     0       128  Normal}
+  {q5              v5     0       128  Normal}
+  {q6              v6     0       128  Normal}
+  {q7              v7     0       128  Normal}
+  {q8              v8     0       128  Normal}
+  {q9              v9     0       128  Normal}
+  {q10             v10    0       128  Normal}
+  {q11             v11    0       128  Normal}
+  {q12             v12    0       128  Normal}
+  {q13             v13    0       128  Normal}
+  {q14             v14    0       128  Normal}
+  {q15             v15    0       128  Normal}
+  {q16             v16    0       128  Normal}
+  {q17             v17    0       128  Normal}
+  {q18             v18    0       128  Normal}
+  {q19             v19    0       128  Normal}
+  {q20             v20    0       128  Normal}
+  {q21             v21    0       128  Normal}
+  {q22             v22    0       128  Normal}
+  {q23             v23    0       128  Normal}
+  {q24             v24    0       128  Normal}
+  {q25             v25    0       128  Normal}
+  {q26             v26    0       128  Normal}
+  {q27             v27    0       128  Normal}
+  {q28             v28    0       128  Normal}
+  {q29             v29    0       128  Normal}
+  {q30             v30    0       128  Normal}
+  {q31             v31    0       128  Normal}
+  {d0              v0     0       64   Normal}
+  {d1              v1     0       64   Normal}
+  {d2              v2     0       64   Normal}
+  {d3              v3     0       64   Normal}
+  {d4              v4     0       64   Normal}
+  {d5              v5     0       64   Normal}
+  {d6              v6     0       64   Normal}
+  {d7              v7     0       64   Normal}
+  {d8              v8     0       64   Normal}
+  {d9              v9     0       64   Normal}
+  {d10             v10    0       64   Normal}
+  {d11             v11    0       64   Normal}
+  {d12             v12    0       64   Normal}
+  {d13             v13    0       64   Normal}
+  {d14             v14    0       64   Normal}
+  {d15             v15    0       64   Normal}
+  {d16             v16    0       64   Normal}
+  {d17             v17    0       64   Normal}
+  {d18             v18    0       64   Normal}
+  {d19             v19    0       64   Normal}
+  {d20             v20    0       64   Normal}
+  {d21             v21    0       64   Normal}
+  {d22             v22    0       64   Normal}
+  {d23             v23    0       64   Normal}
+  {d24             v24    0       64   Normal}
+  {d25             v25    0       64   Normal}
+  {d26             v26    0       64   Normal}
+  {d27             v27    0       64   Normal}
+  {d28             v28    0       64   Normal}
+  {d29             v29    0       64   Normal}
+  {d30             v30    0       64   Normal}
+  {d31             v31    0       64   Normal}
+  {s0              v0     0       32   Normal}
+  {s1              v1     0       32   Normal}
+  {s2              v2     0       32   Normal}
+  {s3              v3     0       32   Normal}
+  {s4              v4     0       32   Normal}
+  {s5              v5     0       32   Normal}
+  {s6              v6     0       32   Normal}
+  {s7              v7     0       32   Normal}
+  {s8              v8     0       32   Normal}
+  {s9              v9     0       32   Normal}
+  {s10             v10    0       32   Normal}
+  {s11             v11    0       32   Normal}
+  {s12             v12    0       32   Normal}
+  {s13             v13    0       32   Normal}
+  {s14             v14    0       32   Normal}
+  {s15             v15    0       32   Normal}
+  {s16             v16    0       32   Normal}
+  {s17             v17    0       32   Normal}
+  {s18             v18    0       32   Normal}
+  {s19             v19    0       32   Normal}
+  {s20             v20    0       32   Normal}
+  {s21             v21    0       32   Normal}
+  {s22             v22    0       32   Normal}
+  {s23             v23    0       32   Normal}
+  {s24             v24    0       32   Normal}
+  {s25             v25    0       32   Normal}
+  {s26             v26    0       32   Normal}
+  {s27             v27    0       32   Normal}
+  {s28             v28    0       32   Normal}
+  {s29             v29    0       32   Normal}
+  {s30             v30    0       32   Normal}
+  {s31             v31    0       32   Normal}
+  {h0              v0     0       16   Normal}
+  {h1              v1     0       16   Normal}
+  {h2              v2     0       16   Normal}
+  {h3              v3     0       16   Normal}
+  {h4              v4     0       16   Normal}
+  {h5              v5     0       16   Normal}
+  {h6              v6     0       16   Normal}
+  {h7              v7     0       16   Normal}
+  {h8              v8     0       16   Normal}
+  {h9              v9     0       16   Normal}
+  {h10             v10    0       16   Normal}
+  {h11             v11    0       16   Normal}
+  {h12             v12    0       16   Normal}
+  {h13             v13    0       16   Normal}
+  {h14             v14    0       16   Normal}
+  {h15             v15    0       16   Normal}
+  {h16             v16    0       16   Normal}
+  {h17             v17    0       16   Normal}
+  {h18             v18    0       16   Normal}
+  {h19             v19    0       16   Normal}
+  {h20             v20    0       16   Normal}
+  {h21             v21    0       16   Normal}
+  {h22             v22    0       16   Normal}
+  {h23             v23    0       16   Normal}
+  {h24             v24    0       16   Normal}
+  {h25             v25    0       16   Normal}
+  {h26             v26    0       16   Normal}
+  {h27             v27    0       16   Normal}
+  {h28             v28    0       16   Normal}
+  {h29             v29    0       16   Normal}
+  {h30             v30    0       16   Normal}
+  {h31             v31    0       16   Normal}
+  {b0              v0     0        8   Normal}
+  {b1              v1     0        8   Normal}
+  {b2              v2     0        8   Normal}
+  {b3              v3     0        8   Normal}
+  {b4              v4     0        8   Normal}
+  {b5              v5     0        8   Normal}
+  {b6              v6     0        8   Normal}
+  {b7              v7     0        8   Normal}
+  {b8              v8     0        8   Normal}
+  {b9              v9     0        8   Normal}
+  {b10             v10    0        8   Normal}
+  {b11             v11    0        8   Normal}
+  {b12             v12    0        8   Normal}
+  {b13             v13    0        8   Normal}
+  {b14             v14    0        8   Normal}
+  {b15             v15    0        8   Normal}
+  {b16             v16    0        8   Normal}
+  {b17             v17    0        8   Normal}
+  {b18             v18    0        8   Normal}
+  {b19             v19    0        8   Normal}
+  {b20             v20    0        8   Normal}
+  {b21             v21    0        8   Normal}
+  {b22             v22    0        8   Normal}
+  {b23             v23    0        8   Normal}
+  {b24             v24    0        8   Normal}
+  {b25             v25    0        8   Normal}
+  {b26             v26    0        8   Normal}
+  {b27             v27    0        8   Normal}
+  {b28             v28    0        8   Normal}
+  {b29             v29    0        8   Normal}
+  {b30             v30    0        8   Normal}
+  {b31             v31    0        8   Normal}
+}
+
+////////////////////////////////
 //~ rjf: Architecture Tables
 
 @table(name, name_lower)
 REGS_ArchTable:
 {
+  {ARM64 arm64}
   {X64 x64}
   {X86 x86}
+}
+
+////////////////////////////////
+//~ adr: ARM64 Generators
+
+@enum REGS_RegCodeARM64:
+{
+  NULL,
+  @expand(REGS_RegTableARM64 a) `$(a.name)`,
+  COUNT,
+}
+
+@enum REGS_AliasCodeARM64:
+{
+  NULL,
+  @expand(REGS_AliasTableARM64 a) `$(a.name)`,
+  COUNT,
+}
+
+@struct REGS_RegBlockARM64:
+{
+  @expand(REGS_RegTableARM64 a) `REGS_Reg$(a.size) $(a.name)`,
+}
+
+@data(REGS_UsageKind) regs_g_reg_code_arm64_usage_kind_table:
+{
+  `REGS_UsageKind_Normal`;
+  @expand(REGS_RegTableARM64 a) `REGS_UsageKind_$(a.usage)`;
+}
+
+@data(REGS_UsageKind)
+regs_g_alias_code_arm64_usage_kind_table:
+{
+  `REGS_UsageKind_Normal`;
+  @expand(REGS_AliasTableARM64 a) `REGS_UsageKind_$(a.usage)`;
+}
+
+@data(String8) regs_g_reg_code_arm64_string_table:
+{
+  `str8_lit_comp("")`;
+  @expand(REGS_RegTableARM64 a) `str8_lit_comp("$(a.name)")`;
+}
+
+@data(String8) regs_g_alias_code_arm64_string_table:
+{
+  `str8_lit_comp("")`;
+  @expand(REGS_AliasTableARM64 a) `str8_lit_comp("$(a.name)")`;
+}
+
+@data(REGS_Rng) regs_g_reg_code_arm64_rng_table:
+{
+  `{0}`;
+  @expand(REGS_RegTableARM64 a) `{(U16)OffsetOf(REGS_RegBlockARM64, $(a.name)), $(a.size/8)}`,
+}
+
+@data(REGS_Slice) regs_g_alias_code_arm64_slice_table:
+{
+  `{0}`;
+  @expand(REGS_AliasTableARM64 a) `{REGS_RegCodeARM64_$(a.base), $(a.off/8), $(a.size/8)}`,
 }
 
 ////////////////////////////////

@@ -1,0 +1,62 @@
+CompileFlags:
+  Add: 
+    - "-DCOMPILER_CLANG=1"
+    - "-DOS_MAC=1"
+    - "-DARCH_ARM64=1"
+    - "-DARCH_64BIT=1"
+    - "-DOS_FEATURE_GRAPHICAL=1"
+    - "-Wno-unknown-warning-option"
+    - "-fdiagnostics-absolute-paths"
+    - "-Wall"
+    - "-Wno-missing-braces"
+    - "-Wno-unused-function"
+    - "-Wno-writable-strings"
+    - "-Wno-unused-value"
+    - "-Wno-unused-variable"
+    - "-Wno-unused-local-typedef"
+    - "-Wno-deprecated-register"
+    - "-Wno-deprecated-declarations"
+    - "-Wno-unused-but-set-variable"
+    - "-Wno-single-bit-bitfield-constant-conversion"
+    - "-Wno-compare-distinct-pointer-types"
+    - "-Wno-initializer-overrides"
+    - "-Wno-incompatible-pointer-types-discards-qualifiers"
+    - "-Wno-for-loop-analysis"
+    - "-Xclang"
+    - "-flto-visibility-public-std"
+    - "-D_USE_MATH_DEFINES"
+    - "-Dstrdup=_strdup"
+    - "-Dgnu_printf=printf"
+    - "-I/Users/adragomi/work/personal/raddebugger/src"
+    - "-I/opt/homebrew/include"
+    - "-I/opt/homebrew/include/freetype2"
+    - "-I/opt/homebrew/opt/llvm/include/c++/v1"
+    - "-I/opt/homebrew/opt/llvm/lib/clang/20/include"
+    - "-I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include"
+    - "-I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks"
+    - "-include/Users/adragomi/work/personal/raddebugger/src/base/base_inc.h"
+    - "-include/Users/adragomi/work/personal/raddebugger/src/linker/hash_table.h"
+    - "-include/Users/adragomi/work/personal/raddebugger/src/mutable_text/mutable_text.h"
+    - "-include/Users/adragomi/work/personal/raddebugger/src/text_cache/text_cache.h"
+    - "-include/Users/adragomi/work/personal/raddebugger/src/os/os_inc.h"
+  Compiler: /opt/homebrew/opt/llvm/bin/clang
+  BuiltinHeaders: Clangd
+Completion:
+  AllScopes: Yes
+  ArgumentLists: None
+  HeaderInsertion: IWYU
+  CodePatterns: All
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  DefaultArguments: true
+  TypeNameLimit: 50
+Diagnostics:
+  ClangTidy:
+    Remove:
+      - "modernize*"
+      - "performance*"
+Hover:
+  ShowAKA: true
+
